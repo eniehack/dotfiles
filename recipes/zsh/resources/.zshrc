@@ -49,3 +49,6 @@ if [ "${gnupg_SSH_AUTH_SOCK_by:-0}" -ne $$ ]; then
   export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
 fi
 source /usr/share/nvm/init-nvm.sh
+eval "$(mise activate zsh)"
+
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
