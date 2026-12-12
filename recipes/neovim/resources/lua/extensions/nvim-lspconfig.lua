@@ -1,4 +1,4 @@
-vim.keymap.set('n', '<leader>le', vim.diagnostic.open_float)
+vim.keymap.set('n', '<leader>le', vim.diagnostic.open_float, {desc = "open float window"})
 vim.keymap.set('n', '[d', vim.diagnostic.goto_prev)
 vim.keymap.set('n', ']d', vim.diagnostic.goto_next)
 vim.keymap.set('n', '<leader>lq', vim.diagnostic.setloclist)
@@ -11,8 +11,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
         -- See `:help vim.lsp.*` for documentation on any of the below functions
         local opts = { buffer = ev.buf }
 
-        vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, {unpack(opts), desc = "declaration"})
-        vim.keymap.set('n', 'gd', vim.lsp.buf.definition, {unpack(opts), desc = "definition"})
+        vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, {unpack(opts), desc = "go to declaration"})
+        vim.keymap.set('n', 'gd', vim.lsp.buf.definition, {unpack(opts), desc = "go to definition"})
         vim.keymap.set('n', 'K', vim.lsp.buf.hover, {unpack(opts), desc = "hover"})
         vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, {unpack(opts), desc = "implementation"})
         vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, {unpack(opts), desc = "signature"})

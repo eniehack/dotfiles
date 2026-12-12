@@ -98,7 +98,8 @@ return {
         },
         keys = {
             { "<leader>ff", function() require("telescope.builtin").find_files(require("telescope.themes").get_ivy()) end, desc = "find files" },
-            { "<leader>bf", function() require("telescope.builtin").buffers(require("telescope.themes").get_ivy()) end, desc = "find buffers" },
+            { "<leader>fb", function() require("telescope.builtin").buffers(require("telescope.themes").get_ivy()) end, desc = "find buffers" },
+            { "<leader>fg", function() require("telescope.builtin").live_grep(require("telescope.themes").get_ivy()) end, desc = "find via grep" },
         },
         cmd = {
             "Telescope",
@@ -123,7 +124,7 @@ return {
         "lambdalisue/fern.vim",
         event = "BufEnter",
         keys = {
-            { "<leader>fd", "<cmd>Fern . -drawer<CR>", desc = "fern on cwd" },
+            { "<leader>df", "<cmd>Fern . -drawer<CR>", desc = "fern on cwd" },
         },
         cmd = "Fern"
     },
@@ -135,7 +136,7 @@ return {
     },
     {
         'mattn/emmet-vim',
-        ft = { 'html', 'elm', 'gohtmltmpl', 'php', "svelte" },
+        ft = { 'html', 'elm', 'gohtmltmpl', 'php', "svelte", "html.mustache", "htmldjango" },
     },
 
     -- completion
@@ -241,5 +242,36 @@ return {
     {
         "rust-lang/rust.vim",
         ft = { "rust" },
+    },
+    -- mustache
+    {
+        'mustache/vim-mustache-handlebars',
+        ft = { "mustache" },
+    },
+    {
+        "gleam-lang/gleam.vim",
+        ft = { "gleam" },
+    },
+    {
+        "vim-crystal/vim-crystal",
+        ft = { "crystal" },
+    },
+    {
+        'ggandor/leap.nvim',
+        --event = "BufEnter",
+        version = "*",
+	config = function ()
+	    require('leap').create_default_mappings()
+	end
+    },
+    {
+        "kylechui/nvim-surround",
+	version = "*", -- Use for stability; omit to use `main` branch for the latest features
+	event = "VeryLazy",
+	config = function()
+	    require("nvim-surround").setup({
+	        -- Configuration here, or leave empty to use defaults
+	    })
+	end
     }
 }
