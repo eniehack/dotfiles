@@ -1,0 +1,4 @@
+[init]
+	defaultBranch = trunk
+[alias]
+	pushf = push --force-with-lease --force-if-includes
