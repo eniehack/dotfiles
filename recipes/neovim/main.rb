@@ -2,7 +2,6 @@ package 'neovim' do
   action :install
 end
 
-XDG_CONFIG_HOME=node[:XDG_CONFIG_HOME]
 CONFIG_DIR = "#{XDG_CONFIG_HOME}/nvim"
 
 directory CONFIG_DIR
