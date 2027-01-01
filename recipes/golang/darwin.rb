@@ -1,6 +1,6 @@
 include_recipe '../zsh/lib/drop_in'
 
-package 'go' do
+package 'golang' do
   action :install
 end
 
