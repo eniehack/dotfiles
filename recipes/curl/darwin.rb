@@ -5,5 +5,5 @@ package 'curl' do
 end
 
 zsh_dropin 'curl' do
-  source File.join(File.dirname(__FILE__), 'config', 'zsh', 'curl.zsh')
+  source File.join(File.dirname(__FILE__), 'resources', 'zsh', 'curl.zsh')
 end

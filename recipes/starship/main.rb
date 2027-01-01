@@ -5,5 +5,5 @@ package 'starship' do
 end
 
 zsh_dropin 'starship' do
-  source File.join(File.dirname(__FILE__), 'config', 'zsh', 'starship.zsh')
+  source File.join(File.dirname(__FILE__), 'resources', 'zsh', 'starship.zsh')
 end

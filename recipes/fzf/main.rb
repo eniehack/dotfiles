@@ -5,5 +5,5 @@ package 'fzf' do
 end
 
 zsh_dropin 'fzf' do
-  source File.join(File.dirname(__FILE__), 'config', 'zsh', 'fzf.zsh')
+  source File.join(File.dirname(__FILE__), 'resources', 'zsh', 'fzf.zsh')
 end
