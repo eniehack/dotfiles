@@ -6,7 +6,7 @@ promptinit
 autoload -U compinit
 compinit
 
-export HISTFILE=$HOME/.zsh_history
+export HISTFILE="$XDG_DATA_HOME/zsh/history"
 export HISTSIZE=1000
 export SAVEHIST=100000
 setopt hist_ignore_dups
