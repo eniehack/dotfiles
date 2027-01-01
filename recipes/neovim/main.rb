@@ -1,21 +1,15 @@
-HOME = ENV['HOME']
-CONFIG_DIR = "#{HOME}/.config/nvim"
+package 'neovim' do
+  action :install
+end
 
-include_recipe File.join(File.dirname(__FILE__), '..', 'lib', 'dotfiles.rb')
+XDG_CONFIG_HOME=node[:XDG_CONFIG_HOME]
+CONFIG_DIR = "#{XDG_CONFIG_HOME}/nvim"
 
-dotfile 'nvim/init.vim' => "#{CONFIG_DIR}/init.vim"
-dotfile 'nvim/sonictemplate' => "#{CONFIG_DIR}/sonictemplate"
-dotfile 'nvim/lua' => "#{CONFIG_DIR}/lua"
+directory CONFIG_DIR
 
-#directory DEST_DIR do
-#  action :create
-#end
-#
-#['init.vim', 'sonictemplate', 'lua'].each do |item|
-#  dest = File.join(DEST_DIR, item)
-#  src = File.join(SRC_DIR, item)
-#  link dest do
-#    to src
-#    action :create
-#  end
-#end
+RESOURCE_DIR = File.join(File.dirname(__FILE__), 'resources')
+%w[init.vim sonictemplate lua].each do |name|
+  link File.join(CONFIG_DIR, name) do
+    to File.join(RESOURCE_DIR, name)
+  end
+end
